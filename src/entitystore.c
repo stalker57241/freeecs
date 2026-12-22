@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdalign.h>
@@ -8,6 +9,14 @@
 #include "freeecs/query.h"
 
 #include "internal/buffer.h"
+
+#if defined(_MSC_VER) && !defined(__cplusplus)
+typedef union {
+    long long ll;
+    long double ld;
+    void* p;
+} max_align_t;
+#endif
 
 #define COMPONENT_CAPACITY_STEP 32
 #define ENTITY_CAPACITY_STEP 256
