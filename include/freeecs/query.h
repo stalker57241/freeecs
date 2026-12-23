@@ -1,6 +1,7 @@
 #ifndef FREEECS_QUERY_H
 #define FREEECS_QUERY_H
 
+#include "freeecs/common.h"
 #include "freeecs/entitystore.h"
 #include <stdbool.h>
 
@@ -18,8 +19,12 @@ struct Query {
 	component_t components[QUERY_MAX_COMPONENTS];
 };
 
+CPP
+
 struct Query queryCreate(store_t, component_t count, const component_t* components);
 bool queryNext(struct Query* q, ref_t* ent, void** components);
 void queryResetCursor(struct Query*);
+
+ENDCPP
 
 #endif /* FREEECS_QUERY_H */
