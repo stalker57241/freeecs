@@ -10,8 +10,8 @@
 
 struct ComponentMeta {
 	size_t size;
-	void (*create)( void* mem, void* payload);
-	void (*destroy)( void* component, void* payload);
+	void (*create)( void* mem, const void* payload);
+	void (*destroy)( void* component, const void* payload);
 };
 
 

@@ -6,8 +6,8 @@
 
 struct ComponentData {
 	size_t size;
-	void (*create)( void* mem, void* payload);
-	void (*destroy)( void* component, void* payload);
+	void (*create)( void* mem, const void* payload);
+	void (*destroy)( void* component, const void* payload);
 };
 
 static struct ComponentList {
@@ -46,7 +46,7 @@ size_t componentGetSize(component_t component) {
 int componentCreate(component_t component, void* mem, const void* payload) {
 	if (component == 0 || component > state.count || !mem) return -1;
 	struct ComponentData* node = state.components + component - 1;
-	if (node->create) node->create(mem, (void*) payload);
+	if (node->create) node->create(mem, payload);
 	return 0;
 }
 
@@ -54,6 +54,6 @@ int componentCreate(component_t component, void* mem, const void* payload) {
 int componentDestroy(component_t component, void* mem, const void* payload) {
 	if (component == 0 || component > state.count || !mem) return -1;
 	struct ComponentData* node = state.components + component - 1;
-	if (node->destroy) node->destroy(mem, (void*) payload);
+	if (node->destroy) node->destroy(mem, payload);
 	return 0;
 }
